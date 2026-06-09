@@ -95,3 +95,276 @@ Capacity = 8
 | Cache Performance | Better | Worse |
 
 ---
+
+
+
+
+
+
+`In Python, the built-in **list** is implemented as a dynamic array.`
+
+`Unlike static arrays, Python lists can grow and shrink during runtime.`
+
+---
+
+## Creating a Dynamic Array
+
+### Empty Dynamic Array
+
+```python
+arr = []
+```
+
+Output:
+
+```text
+[]
+```
+
+---
+
+## Adding Elements
+
+Use `append()` to add elements at the end.
+
+```python
+arr = []
+
+arr.append(10)
+arr.append(20)
+arr.append(30)
+
+print(arr)
+```
+
+Output:
+
+```text
+[10, 20, 30]
+```
+
+---
+
+## Internal Representation
+
+```text
+Index:  0    1    2
+       ┌────┬────┬────┐
+Value: │ 10 │ 20 │ 30 │
+       └────┴────┴────┘
+```
+
+---
+
+## Accessing Elements
+
+```python
+arr = [10, 20, 30]
+
+print(arr[0])
+print(arr[1])
+```
+
+Output:
+
+```text
+10
+20
+```
+
+---
+
+## Updating Elements
+
+```python
+arr[1] = 99
+
+print(arr)
+```
+
+Output:
+
+```text
+[10, 99, 30]
+```
+
+---
+
+## Removing Elements
+
+### Remove by Value
+
+```python
+arr.remove(20)
+```
+
+---
+
+### Remove Last Element
+
+```python
+arr.pop()
+```
+
+---
+
+### Remove by Index
+
+```python
+arr.pop(1)
+```
+
+---
+
+## Inserting Elements
+
+```python
+arr.insert(1, 50)
+```
+
+Before:
+
+```text
+[10, 20, 30]
+```
+
+After:
+
+```text
+[10, 50, 20, 30]
+```
+
+---
+
+## Traversing a Dynamic Array
+
+### Using For Loop
+
+```python
+arr = [10, 20, 30]
+
+for item in arr:
+    print(item)
+```
+
+Output:
+
+```text
+10
+20
+30
+```
+
+---
+
+### Using Index
+
+```python
+for i in range(len(arr)):
+    print(arr[i])
+```
+
+---
+
+## Complete Example
+
+```python
+arr = []
+
+arr.append(10)
+arr.append(20)
+arr.append(30)
+
+for item in arr:
+    print(item)
+```
+
+Output:
+
+```text
+10
+20
+30
+```
+
+---
+
+## How Resizing Works Internally
+
+Initially:
+
+```text
+Capacity = 4
+```
+
+```text
+┌───┬───┬───┬───┐
+│10 │20 │30 │40 │
+└───┴───┴───┴───┘
+```
+
+When full and a new element is inserted:
+
+```text
+Add 50
+```
+
+Python:
+
+1. Allocates a larger array.
+2. Copies existing elements.
+3. Inserts the new element.
+4. Removes the old array.
+
+Result:
+
+```text
+┌───┬───┬───┬───┬───┬───┬───┬───┐
+│10 │20 │30 │40 │50 │   │   │   │
+└───┴───┴───┴───┴───┴───┴───┴───┘
+```
+---
+
+## Common Operations
+
+| Operation | Syntax |
+|------------|---------|
+| Create | `arr = []` |
+| Add Element | `arr.append(x)` |
+| Insert Element | `arr.insert(i, x)` |
+| Remove Element | `arr.remove(x)` |
+| Remove Last | `arr.pop()` |
+| Access Element | `arr[i]` |
+| Update Element | `arr[i] = value` |
+| Length | `len(arr)` |
+
+---
+
+## Time Complexity
+
+| Operation | Complexity |
+|------------|------------|
+| Access | O(1) |
+| Update | O(1) |
+| Append | O(1) Average |
+| Insert | O(n) |
+| Delete | O(n) |
+| Search | O(n) |
+
+---
+
+## Dynamic Array vs Linked List
+
+| Feature | Dynamic Array | Linked List |
+|----------|---------------|-------------|
+| Memory Layout | Contiguous | Non-Contiguous |
+| Random Access | O(1) | O(n) |
+| Insert at End | O(1) Average | O(1) |
+| Search | O(n) | O(n) |
+| Extra Memory | Low | Higher (Pointers) |
+
+---
+
+## Interview / Exam Definition
+
+**In Python, a dynamic array is implemented using the built-in list data structure. It automatically resizes during runtime, allowing elements to be added or removed without specifying a fixed size in advance.**
