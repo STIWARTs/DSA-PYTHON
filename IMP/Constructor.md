@@ -36,7 +36,7 @@ The object is initialized automatically.
 
 ---
 
-
+* *C++ constructors actually participate in creating the object, while Python's __init__() only initializes an object that has already been created.*
 
 ## **Constructor in C++**
 

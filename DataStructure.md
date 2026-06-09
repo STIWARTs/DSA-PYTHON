@@ -45,39 +45,7 @@ graph TD
     J --> N[Directed Graph]
     J --> O[Undirected Graph]
 ```
+---
 
-### Array
-    >   linear data structure
-    >   store multiple items of same type (homogenous)
-    >   In continuous memory location
-
-
-    **PROBLEM in Normal | Static Array**
-        -   Fixed Size (memory waste)
-        -   homogenous (lack of flexibility) 
-
-    **Disadvantages Referential Array**
-        -   Extra memory
-        -   speed (slow) 
-
-    **Disadvantages Dynamic Array**
-        -    
-
-    **Array 3 Types**
-    1. Static      -    homogenous          ~ CALL BY VALUE
-    2. Referential -    heterogenous        ~ CALL BY REFERENCE
-    3. Dynamic     -    homogenous          ~ CALL BY REFERENCE
-
-
-
-```Python list is a referential array & also a dynamic array```
-
-Dynamic Array :  A concept uses static array
-
-*   size adjust by
-*   creates new static array of double size
-*   eg:  1 -> 2 -> 4 -> 8 -> 16 .......
-
-
-
-
+* Read Heavy application - USE ARRAY
+* Write Heavy application - USE LINKED LIST
