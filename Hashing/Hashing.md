@@ -24,6 +24,10 @@ A hash function determines where data should be stored.
 
 ```text
 Key ──► Hash Function ──► Index
+
+Yaha array pr hi data store hota, hr element k pass data aur next hota just like linked list but normally hr node null ko point krta, if closed collision condition aati tb voh null next data k address ko point krta
+
+
 ```
 
     SOLUTION : **Using Hashing Function**
@@ -32,12 +36,11 @@ Key ──► Hash Function ──► Index
     EG: hashing func - i%size {eg size: 10}
 
 
-It uses a **hash function** to convert a key into an index (address) in a data structure called a **hash table**.
+        It uses a **hash function** to convert a key into an index (address) in a data structure called a **hash table**.
 
-Instead of searching through all elements, we directly compute where the element should be stored.
+        Instead of searching through all elements, we directly compute where the element should be stored.
 
 ---
-
 ## Hash Function
 
 A hash function maps a key to an index.
@@ -147,9 +150,22 @@ This is called a **collision**.
         -   Quadratic Probing
         -   Double Hashing
 
-### 1. Separate Chaining
+### 1. Chaining
 
 Store multiple elements at the same index using a linked list.
+
+```
+    **One More prblm arises - when closed collision happens **
+
+    NOTE: we created a new array(which is a linkedlist) where we perform O(n) operation for searching????
+
+    SOln: 2 ways To avoid chaining ~ O(n)
+
+    1. ReHashing ~ O(1)
+        In which we again apply hashing technique in nested way - (using load factor, hashing function and array)
+
+    2. USING TREE ~ O(logn) ~ used in java hashing internally
+``` 
 
 Example:
 
@@ -181,9 +197,11 @@ Hash Table:
 
 ---
 
-### 2. Linear Probing
+### 2a. Linear Probing ~ 
 
 If an index is occupied, search the next available slot.
+
+`Array Size >= no. of items to be stored`
 
 Example:
 
@@ -200,15 +218,17 @@ Table:
 | 5 | 25 |
 | 6 | 35 |
 
-#### Formula
+#### Formula | *HASH FUNCTION*
 
 ```text
 new_index = (hash(key) + i) % size
+
+WHERE i = 0 1 2 ....
 ```
 
 ---
 
-### 3. Quadratic Probing
+### 2b. Quadratic Probing
 
 Instead of checking the next position, check squares of offsets.
 
@@ -230,7 +250,7 @@ Example:
 
 ---
 
-### 4. Double Hashing
+### 2c. Double Hashing
 
 Use a second hash function to determine the jump size.
 
