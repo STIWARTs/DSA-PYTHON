@@ -25,7 +25,7 @@ A hash function determines where data should be stored.
 ```text
 Key ──► Hash Function ──► Index
 
-Yaha array pr hi data store hota, hr element k pass data aur next hota just like linked list but normally hr node null ko point krta, if closed collision condition aati tb voh null next data k address ko point krta
+Yaha array(node array [X integer array]) pr hi data store hota, hr element k pass data aur next hota just like linked list but normally hr node null ko point krta, if closed collision condition aati tb voh null next data k address ko point krta
 
 
 ```
@@ -33,7 +33,7 @@ Yaha array pr hi data store hota, hr element k pass data aur next hota just like
     SOLUTION : **Using Hashing Function**
             ITS decides our key(or element or number) stores where
 
-    EG: hashing func - i%size {eg size: 10}
+    EG: hashing func - i%size {size : size of array}
 
 
         It uses a **hash function** to convert a key into an index (address) in a data structure called a **hash table**.
@@ -157,14 +157,14 @@ Store multiple elements at the same index using a linked list.
 ```
     **One More prblm arises - when closed collision happens **
 
-    NOTE: we created a new array(which is a linkedlist) where we perform O(n) operation for searching????
+    NOTE: we created a new node array(linkedlist) where we perform O(n) operation for searching????
 
     SOln: 2 ways To avoid chaining ~ O(n)
 
     1. ReHashing ~ O(1)
-        In which we again apply hashing technique in nested way - (using load factor, hashing function and array)
+        In which we again apply hashing technique - size of nested node array is depend upon load factor(a threshold value for size of nested node array) - hashing function(a formula which decide indexes to which keys stores on eg: i%sizeofnewnodearr)
 
-    2. USING TREE ~ O(logn) ~ used in java hashing internally
+    2. creating balanced TREE ~ O(logn) ~ used in java hashing internally
 ``` 
 
 Example:
@@ -218,12 +218,12 @@ Table:
 | 5 | 25 |
 | 6 | 35 |
 
-#### Formula | *HASH FUNCTION*
+#### Formula | *HASH FUNCTION* - cal (hash value) index position of keys or elements using this function for both storing and searching
 
 ```text
 new_index = (hash(key) + i) % size
 
-WHERE i = 0 1 2 ....
+WHERE i = 0 1 2 ....  & hash(key) = i % size
 ```
 
 ---
@@ -291,7 +291,7 @@ A high load factor increases collisions.
 When the load factor becomes too high:
 
 1. Create a larger hash table.
-2. Recompute indices for all elements.
+2. Recompute indices for all elements. ~ as hash func size value changes
 3. Insert elements into the new table.
 
 This process is called **rehashing**.
